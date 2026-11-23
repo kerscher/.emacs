@@ -13,6 +13,7 @@
 
   (use-package majutsu
     :vc (:url "https://github.com/0WD0/majutsu"
-              :rev :newest)))
+              :rev :newest)
+    :bind (:map global-map ("s-." . majutsu))))
 
 (kerscher/vcs)
