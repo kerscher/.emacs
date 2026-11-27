@@ -47,11 +47,11 @@
 	 ("nongnu" . "https://elpa.nongnu.org/nongnu/")
 	 ("melpa" . "https://melpa.org/packages/")))
  '(package-selected-packages
-   '(0blayout ace-jump-mode anaconda-mode ansible ansible-doc
-			  ansible-vault auctex-latexmk basic-theme bats-mode
-			  blacken caddyfile-mode cargo color-theme-modern
-			  company-anaconda company-ansible company-bibtex
-			  company-go company-lsp company-quickhelp
+   '(0blayout ace-jump-mode almost-mono-themes anaconda-mode ansible
+			  ansible-doc ansible-vault auctex-latexmk basic-theme
+			  bats-mode blacken caddyfile-mode cargo
+			  color-theme-modern company-anaconda company-ansible
+			  company-bibtex company-go company-lsp company-quickhelp
 			  company-terraform consult-eglot diminish dockerfile-mode
 			  eglot eink-theme elm-mode ensime epresent
 			  exec-path-from-shell exotica-theme flycheck-ensime
@@ -80,7 +80,7 @@
  '(speedbar-show-unknown-files t)
  '(speedbar-use-images nil)
  '(speedbar-verbosity-level 0)
- '(sr-speedbar-auto-refresh nil t)
+ '(sr-speedbar-auto-refresh nil)
  '(sublimity-mode t t)
  '(vterm-shell "/Users/yghor/.nix-profile/bin/bash --login")
  '(warning-suppress-log-types '((files missing-lexbind-cookie) (comp)))
