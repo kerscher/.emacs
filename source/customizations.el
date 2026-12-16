@@ -47,9 +47,9 @@
 	 ("nongnu" . "https://elpa.nongnu.org/nongnu/")
 	 ("melpa" . "https://melpa.org/packages/")))
  '(package-selected-packages
-   '(0blayout ace-jump-mode almost-mono-themes anaconda-mode ansible
-			  ansible-doc ansible-vault auctex-latexmk basic-theme
-			  bats-mode blacken caddyfile-mode cargo
+   '(0blayout ace-jump-mode acme-theme almost-mono-themes anaconda-mode
+			  ansible ansible-doc ansible-vault auctex-latexmk
+			  basic-theme bats-mode blacken caddyfile-mode cargo
 			  color-theme-modern company-anaconda company-ansible
 			  company-bibtex company-go company-lsp company-quickhelp
 			  company-terraform consult-eglot diminish dockerfile-mode
@@ -68,10 +68,11 @@
 			  markdown-preview-mode monokai-alt-theme multi-vterm
 			  multiple-cursors mustache mustache-mode nginx-mode
 			  nix-mode nyan-mode org-beautify-theme org-bullets
-			  org-plus-contrib php-mode projectile purple-haze-theme
-			  pyenv-mode racer rainbow rainbow-delimiters rainbow-mode
-			  rebox2 restclient restclient-helm rg salt-mode sbt-mode
-			  scala-mode spaceline sr-speedbar switch-window systemd
+			  org-plus-contrib php-mode pinentry projectile
+			  purple-haze-theme pyenv-mode racer rainbow
+			  rainbow-delimiters rainbow-mode rebox2 restclient
+			  restclient-helm rg salt-mode sbt-mode scala-mode
+			  spaceline sr-speedbar switch-window systemd
 			  terraform-mode use-package vagrant vagrant-tramp wgrep
 			  which-key yasnippet zone-nyan))
  '(package-vc-selected-packages '((majutsu :url "https://github.com/0WD0/majutsu")))

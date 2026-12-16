@@ -41,6 +41,10 @@ Return the asynchronous Git process."
 
 (defun kerscher/vcs ()
   (interactive)
+  (use-package pinentry
+    :config
+    (pinentry-start))
+
   (use-package magit
     :bind (:map global-map ("C-." . magit-status))
     :config
