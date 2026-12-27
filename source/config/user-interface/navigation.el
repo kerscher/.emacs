@@ -95,7 +95,10 @@
 				  ("M-S" . rg-project))))
 
   (use-package speedbar
-	:init (customize-set-variable 'speedbar-use-images nil))
+	:custom
+	(speedbar-use-images nil)
+	(speedbar-directory-unshown-regexp "\\`\\.\\.?\\'")
+	(speedbar-show-unknown-files t))
 
   (use-package sr-speedbar
 	:bind ("C-k" . sr-speedbar-toggle)
