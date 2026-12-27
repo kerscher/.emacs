@@ -81,6 +81,7 @@
 
   (use-package emacs
 	:init
+	(global-auto-revert-mode 1)
 	(setq tab-always-indent 'complete)
 	(setq create-lockfiles nil)
 	:bind
