@@ -6,6 +6,8 @@
   (customize-set-variable 'initial-buffer-choice t)
   (electric-pair-mode 1)
   (line-number-mode t)
+  (unless (eq system-type 'darwin)
+    (menu-bar-mode 0))
   (put 'upcase-region 'disabled nil)
   (put 'downcase-region 'disabled nil)
   (scroll-bar-mode 0)
