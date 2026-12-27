@@ -2,6 +2,8 @@
 
 (defun kerscher/autocompletion ()
   (interactive)
+  (setopt text-mode-ispell-word-completion nil)
+
   (use-package corfu
 	:custom
 	(corfu-cycle t)
@@ -23,7 +25,7 @@
   
   (use-package cape
 	:init
-	(mapc (lambda (f) (add-to-list 'completion-at-point-functions f))
-		  '(cape-file cape-keyword))))
+	(remove-hook 'completion-at-point-functions #'cape-keyword)
+	(add-hook 'completion-at-point-functions #'cape-file)))
 
 (kerscher/autocompletion)
