@@ -15,6 +15,18 @@
   (tool-bar-mode 0)
   (blink-cursor-mode 0))
 
+(defun kerscher/theme/set-default-font-family (frame)
+  (when (display-graphic-p frame)
+    (let ((families (font-family-list frame)))
+      (set-face-attribute 'default frame :family
+                          (cond
+                           ((member "PragmataPro Mono Liga" families)
+                            "PragmataPro Mono Liga")
+                           ((member "Iosevka" families) "Iosevka")
+                           (t "Monospace"))))))
+
+(add-hook 'after-make-frame-functions #'kerscher/theme/set-default-font-family)
+
 (defun kerscher/theme/set-default-font-face-height (&optional height)
   (put 'kerscher/theme/set-default-font-face-height
        'initial-height
@@ -32,8 +44,8 @@
                         :slant 'normal
                         :weight 'normal
                         :height height
-                        :width 'normal
-                        :family "PragmataPro Mono Liga")
+                        :width 'normal)
+	(mapc #'kerscher/theme/set-default-font-family (frame-list))
 	(set-face-attribute 'variable-pitch nil
 						:family "Helvetica"
 						:height height)
@@ -86,17 +98,53 @@
   (interactive)
   (use-package ligature
 	:init
-	;; TODO: check actual ligatures in PragmataPro. List below comes from Fira Code.
-	(ligature-set-ligatures 'prog-mode '("www" "**" "***" "**/" "*>" "*/" "\\\\" "\\\\\\" "{-" "::"
-										 ":::" ":=" "!!" "!=" "!==" "-}" "----" "-->" "->" "->>"
-										 "-<" "-<<" "-~" "#{" "#[" "##" "###" "####" "#(" "#?" "#_"
-										 "#_(" ".-" ".=" ".." "..<" "..." "?=" "??" ";;" "/*" "/**"
-										 "/=" "/==" "/>" "//" "///" "&&" "||" "||=" "|=" "|>" "^=" "$>"
-										 "++" "+++" "+>" "=:=" "==" "===" "==>" "=>" "=>>" "<="
-										 "=<<" "=/=" ">-" ">=" ">=>" ">>" ">>-" ">>=" ">>>" "<*"
-										 "<*>" "<|" "<|>" "<$" "<$>" "<!--" "<-" "<--" "<->" "<+"
-										 "<+>" "<=" "<==" "<=>" "<=<" "<>" "<<" "<<-" "<<=" "<<<"
-										 "<~" "<~~" "</" "</>" "~@" "~-" "~>" "~~" "~~>" "%%"))
+	;; Default OpenType calt ligatures in PragmataPro Mono Liga 0.903.
+	(ligature-set-ligatures
+	 'prog-mode
+	 '("!=" "!=<" "!==" "!≡" "!≡≡"
+	   "##" "#(" "#?" "#[" "#_" "#_(" "#{"
+	   "$>"
+	   "%="
+	   "&%" "&&" "&&&" "&+" "&-" "&/" "&="
+	   "(|"
+	   "*>"
+	   "++" "+++" "++=" "+=" "+>"
+	   "- [ ]" "- [-]" "- [V]" "- [X]" "- [v]" "- [x]" "-+-" "--" "---"
+	   "--->" "-->" "-<" "-<-" "-<<" "-<|" "-=" "->" "->-" "->>" "-\\/" "-|"
+	   "-|:" "-|>" "-||" "-\u00a0[ ]" "-\u00a0[-]" "-\u00a0[V]" "-\u00a0[X]"
+	   "-\u00a0[v]" "-\u00a0[x]"
+	   ".="
+	   "/-:" "/-<" "/->" "/-\\" "//=" "/=" "/=:" "/=<" "/==" "/=>" "/=≡"
+	   "/≡=" "/≡≡"
+	   ":-/" ":-\\" ":-|" ":=" ":=/" ":=>" ":=\\" ":=|" ":|-" ":|=" ":≡"
+	   ";;" ";;;" ";;;;" ";;;;;"
+	   "<!--" "<!---" "<!>" "<\">" "<#>" "<$" "<$>" "<%>" "<&>" "<*" "<**>"
+	   "<*>" "<+" "<+>" "<-" "<--" "<---" "<--->" "<-->" "<-/" "<-<" "<->"
+	   "<-\\" "<.>" "</>" "<:>" "<<-" "<<<=" "<<=" "<<==" "<<^" "<<|" "<<~"
+	   "<=" "<=/" "<=<" "<==" "<==>" "<=>" "<=\\" "<>" "<?>" "<@>" "<\\>"
+	   "<^>" "<|" "<|-" "<|>" "<||" "<~" "<~<" "<~>" "<~~"
+	   "=!=" "=/<" "=/=" "=<" "=<<" "=<=" "=<|" "==" "==:" "==<" "===" "==>"
+	   "==>>" "=>" "=>:" "=>=" "=>>" "=>>>" "=|" "=|:" "=|=" "=||" "=~" "=~="
+	   ">!=" ">-" ">-/" ">->" ">-\\" ">-|" ">/=" ">=" ">=/" ">==" ">=>"
+	   ">=\\" ">=|" ">>-" ">>=" ">>^" ">>|" ">λ="
+	   "?."
+	   "NB!" "Nb!"
+	   "[[" "[|"
+	   "\\-/" "\\-:" "\\-<" "\\->" "\\/-" "\\=" "\\=:" "\\=<" "\\==" "\\=>"
+	   "\\_"
+	   "]]"
+	   "^<<" "^=" "^>>"
+	   "_|_"
+	   "nB!" "nb!"
+	   "{|"
+	   "|)" "|+|" "|-" "|--<" "|-->" "|-:" "|-<" "|->" "|<<" "|=" "|=:" "|=<"
+	   "|==<" "|==>" "|=>" "|>" "|>-" "|>=" "|>>" "|]" "||-" "||=" "||>" "|}"
+	   "~=" "~>" "~>>" "~~>"
+	   "↖↗"
+	   "↗↖"
+	   "↘↙"
+	   "↙↘"
+	   "≡!≡" "≡/" "≡/≡" "≡:≡" "≡≡" "≡≡≡"))
 	(global-ligature-mode 't)))
 
 (defun kerscher/theme/reset ()
